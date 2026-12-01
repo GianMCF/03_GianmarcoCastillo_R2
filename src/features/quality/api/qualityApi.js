@@ -1,6 +1,5 @@
-import { request } from '../../../shared/api/http'
+import { jobsApi } from '../../jobs/api/jobsApi'
 
 export const qualityApi = {
-  report: (id) => request(`/api/executions/${id}/quality`),
-  rejected: (id) => request(`/api/executions/${id}/rejected`),
+  evaluate: (dataset, threshold) => jobsApi.transform(dataset, threshold),
 }

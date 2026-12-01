@@ -1,16 +1,22 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-const api = 'http://127.0.0.1:8080'
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  const api = env.VITE_DEV_API_PROXY || 'http://127.0.0.1:8080'
 
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  server: {
-    port: 5173,
-    allowedHosts: true,
-    proxy: {
-      '/api/': { target: api, changeOrigin: true },
+  return {
+    plugins: [react(), tailwindcss()],
+    server: {
+      host: '0.0.0.0',
+      port: 5173,
+      strictPort: true,
+      proxy: {
+        '/api': { target: api, changeOrigin: true },
+        '/v3': { target: api, changeOrigin: true },
+        '/swagger-ui': { target: api, changeOrigin: true },
+      },
     },
-  },
+  }
 })

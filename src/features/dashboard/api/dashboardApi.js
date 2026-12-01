@@ -1,8 +1,6 @@
-import { request } from '../../../shared/api/http'
+import { get } from '../../../shared/api/http'
 
 export const dashboardApi = {
-  performance: () => request('/api/dashboard/performance'),
-  courses: () => request('/api/dashboard/courses'),
-  tables: () => request('/api/dashboard/tables'),
-  loads: () => request('/api/dashboard/loads'),
+  summary: () => get('/api/resumen'),
+  provinces: () => get('/api/gold/COLEGIOS_POR_PROVINCIA'),
 }

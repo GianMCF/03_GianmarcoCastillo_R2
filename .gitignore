@@ -1,27 +1,6 @@
 node_modules/
 dist/
-
-# Local environment variables
 .env
-.env.*
-!.env.example
-
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-
-# Package manager and tool caches
-.npm/
+.env.*.local
 .vite/
-
-# Test and coverage output
-coverage/
-
-# Editor and operating system files
-.vscode/*
-!.vscode/extensions.json
-.idea/
-.DS_Store
-Thumbs.db
+*.log

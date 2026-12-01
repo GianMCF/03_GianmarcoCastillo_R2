@@ -1,22 +1,22 @@
-import { ChartColumn, ListChecks, Play, ShieldCheck } from 'lucide-react'
+import { Activity, Bot, ChartNoAxesCombined, Database, ShieldCheck } from 'lucide-react'
 
 export const NAVIGATION = [
   {
-    group: 'Análisis',
+    group: 'Admisión inteligente',
     items: [
-      { to: '/dashboard', label: 'Dashboard', description: 'Indicadores académicos leídos desde Oracle', icon: ChartColumn },
-      { to: '/calidad', label: 'Calidad de datos', description: 'Qué filas se quedaron, cuáles no y por qué', icon: ShieldCheck },
+      { to: '/dashboard', label: 'Resumen ejecutivo', description: 'Indicadores disponibles del dataset de colegios', icon: ChartNoAxesCombined },
+      { to: '/explorador', label: 'Explorar datos', description: 'Distribución geográfica de colegios', icon: Database },
+      { to: '/analista', label: 'Analista de datos', description: 'Consultas transparentes sobre resultados Gold', icon: Bot },
     ],
   },
   {
-    group: 'Operación',
+    group: 'Plataforma de datos',
     items: [
-      { to: '/jobs', label: 'Jobs', description: 'Lanzar un job de Spark', icon: Play },
-      { to: '/ejecuciones', label: 'Ejecuciones', description: 'Historial y resultado de cada job', icon: ListChecks },
+      { to: '/procesamiento', label: 'Procesamiento', description: 'Perfilado, Medallion y Oracle', icon: Activity },
+      { to: '/calidad', label: 'Calidad de datos', description: 'Resultado de reglas y puerta de calidad', icon: ShieldCheck },
     ],
   },
 ]
 
 export const PAGES = NAVIGATION.flatMap((section) => section.items)
-
-export const SWAGGER_URL = 'http://localhost:8080/swagger-ui.html'
+export const SWAGGER_PATH = '/swagger-ui.html'

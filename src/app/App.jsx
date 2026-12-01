@@ -3,8 +3,9 @@ import AppLayout from './layout/AppLayout'
 import NotFoundPage from './NotFoundPage'
 import DashboardPage from '../features/dashboard/pages/DashboardPage'
 import JobsPage from '../features/jobs/pages/JobsPage'
-import ExecutionsPage from '../features/executions/pages/ExecutionsPage'
 import QualityPage from '../features/quality/pages/QualityPage'
+import ExplorerPage from '../features/explorer/pages/ExplorerPage'
+import AnalystPage from '../features/analyst/pages/AnalystPage'
 
 export default function App() {
   return (
@@ -12,9 +13,12 @@ export default function App() {
       <Route element={<AppLayout />}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/jobs" element={<JobsPage />} />
-        <Route path="/ejecuciones" element={<ExecutionsPage />} />
+        <Route path="/explorador" element={<ExplorerPage />} />
+        <Route path="/analista" element={<AnalystPage />} />
+        <Route path="/procesamiento" element={<JobsPage />} />
+        <Route path="/jobs" element={<Navigate to="/procesamiento" replace />} />
         <Route path="/calidad" element={<QualityPage />} />
+        <Route path="/ejecuciones" element={<Navigate to="/procesamiento" replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

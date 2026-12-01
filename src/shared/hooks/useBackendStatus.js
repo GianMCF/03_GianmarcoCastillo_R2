@@ -1,9 +1,26 @@
-import { request } from '../api/http'
-import { usePolling } from './usePolling'
-
-const CHECK_EVERY_MS = 10000
+import { useEffect, useState } from 'react'
+import { jobsApi } from '../../features/jobs/api/jobsApi'
 
 export function useBackendStatus() {
-  const { data, error } = usePolling(() => request('/api/jobs'), CHECK_EVERY_MS)
-  return Boolean(data) && !error
+  const [status, setStatus] = useState('checking')
+
+  useEffect(() => {
+    let active = true
+    const check = async () => {
+      try {
+        await jobsApi.health()
+        if (active) setStatus('online')
+      } catch {
+        if (active) setStatus('offline')
+      }
+    }
+    check()
+    const timer = window.setInterval(check, 15000)
+    return () => {
+      active = false
+      window.clearInterval(timer)
+    }
+  }, [])
+
+  return status
 }
